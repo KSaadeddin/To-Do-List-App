@@ -22,9 +22,6 @@ buildscript {
         classpath("com.android.tools.build:gradle: 7.3.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.0")
         //classpath("androidx.navigation:navigation-safe-args-gradle-plugin: $navigation_version")
-
-        //implementation("androidx.navigation:navigation-fragment-ktx:2.4.2")
-        //implementation("androidx.navigation:navigation-ui-ktx:2.4.2")
     }
 }
 plugins {
