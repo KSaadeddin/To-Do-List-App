@@ -1,19 +1,19 @@
 package com.example.todolist.repository
 
 import androidx.lifecycle.LiveData
+import com.example.todolist.database.Task
 import com.example.todolist.database.TaskDao
-import com.example.todolist.database.TaskEntry
 
-class TaskRepository(val taskDao: TaskDao) {
-    suspend fun insertTask(taskEntry: TaskEntry) = taskDao.insertTask(taskEntry)
+class TaskRepository(private val taskDao: TaskDao) {
+	suspend fun insertTask(taskEntry: Task) = taskDao.insertTask(taskEntry)
 
-    suspend fun updateTaskData(taskEntry: TaskEntry) = taskDao.updateTask(taskEntry)
+	suspend fun updateTaskData(taskEntry: Task) = taskDao.updateTask(taskEntry)
 
-    suspend fun deleteTaskItem(taskEntry: TaskEntry) = taskDao.deleteTask(taskEntry)
+	suspend fun deleteTaskItem(taskEntry: Task) = taskDao.deleteTask(taskEntry)
 
-    suspend fun deleteAll() {
-        taskDao.deleteAllTasks()
-    }
+	suspend fun deleteAll() {
+		taskDao.deleteAllTasks()
+	}
 
-    fun getAllTasks() : LiveData<List<TaskEntry>> = taskDao.getAllTasks()
+	fun getAllTasks(): LiveData<List<Task>> = taskDao.getAllTasks()
 }
