@@ -6,17 +6,17 @@ import androidx.room.*
 @Dao
 interface TaskDao {
     @Insert
-    suspend fun insertTask(taskEntry: TaskEntry)
+    suspend fun insertTask(taskEntry: Task)
 
     @Delete
-    suspend fun deleteTask(taskEntry: TaskEntry)
+    suspend fun deleteTask(taskEntry: Task)
 
     @Update
-    suspend fun updateTask(taskEntry: TaskEntry)
+    suspend fun updateTask(taskEntry: Task)
 
     @Query("DELETE FROM task_table")
     suspend fun deleteAllTasks()
 
     @Query("SELECT * FROM task_table ORDER BY timeStamp DESC")
-    fun getAllTasks(): LiveData<List<TaskEntry>>
+    fun getAllTasks(): LiveData<List<Task>>
 }
