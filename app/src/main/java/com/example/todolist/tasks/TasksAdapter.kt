@@ -1,7 +1,6 @@
 package com.example.todolist.tasks
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -19,6 +18,7 @@ class TasksAdapter: ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback)
     class ViewHolder(private val binding: ListRowBinding): RecyclerView.ViewHolder(binding.root) {
         fun bind(task: Task) {
             binding.task = task
+            binding.checkBox.isChecked = task.isDone
             binding.executePendingBindings()
         }
     }
@@ -30,5 +30,8 @@ class TasksAdapter: ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback)
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currentItem = getItem(position)
         holder.bind(currentItem)
+        holder.itemView.setOnClickListener {
+            currentItem.isDone = true
+        }
     }
 }

@@ -13,7 +13,6 @@ import androidx.navigation.fragment.findNavController
 import com.example.todolist.R
 import com.example.todolist.database.Task
 import com.example.todolist.databinding.FragmentAddTasksBinding
-import com.example.todolist.databinding.FragmentTasksListBinding
 import com.example.todolist.viewmodel.TaskViewModel
 
 class AddTasksFragment : Fragment() {
@@ -21,10 +20,10 @@ class AddTasksFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         val binding = FragmentAddTasksBinding.inflate(inflater)
 
-        val myAdapter =  ArrayAdapter<String> (
+        val myAdapter =  ArrayAdapter(
             requireActivity(),
             android.R.layout.simple_spinner_dropdown_item,
             resources.getStringArray(R.array.priorities)
@@ -45,7 +44,8 @@ class AddTasksFragment : Fragment() {
                     0,
                     taskName,
                     taskPriority,
-                    System.currentTimeMillis()
+                    System.currentTimeMillis(),
+                    false
                 )
 
                 viewModel.insert(taskEntry)

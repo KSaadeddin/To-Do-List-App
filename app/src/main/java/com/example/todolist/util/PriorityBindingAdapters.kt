@@ -9,17 +9,17 @@ fun setPriority(view: TextView, priority: Int) {
     when(priority) {
         0 -> {
             view.text = "High Priority"
-            view.setBackgroundColor(Color.RED)
+            view.setTextColor(Color.RED)
         }
 
         1 -> {
             view.text = "Medium Priority"
-            view.setBackgroundColor(Color.YELLOW)
+            view.setTextColor(Color.MAGENTA)
         }
 
         else -> {
             view.text = "Low Priority"
-            view.setBackgroundColor(Color.GREEN)
+            view.setTextColor(Color.GREEN)
         }
     }
 }
