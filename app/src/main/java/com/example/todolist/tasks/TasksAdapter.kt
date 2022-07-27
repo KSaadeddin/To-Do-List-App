@@ -8,7 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.todolist.database.Task
 import com.example.todolist.databinding.ListRowBinding
 
-class TasksAdapter: ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback) {
+class TasksAdapter(
+    val onItemClickListener: (task: Task) -> Unit
+): ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback) {
     companion object TaskDiffCallback: DiffUtil.ItemCallback<Task>() {
         override fun areItemsTheSame(oldItem: Task, newItem: Task) = oldItem.id == newItem.id
 
@@ -19,6 +21,7 @@ class TasksAdapter: ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback)
         fun bind(task: Task) {
             binding.task = task
             binding.checkBox.isChecked = task.isDone
+            binding.checkBox.isEnabled = false
             binding.executePendingBindings()
         }
     }
@@ -31,7 +34,7 @@ class TasksAdapter: ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback)
         val currentItem = getItem(position)
         holder.bind(currentItem)
         holder.itemView.setOnClickListener {
-            currentItem.isDone = true
+            onItemClickListener(currentItem)
         }
     }
 }

@@ -12,30 +12,33 @@ import com.example.todolist.databinding.FragmentTasksListBinding
 import com.example.todolist.viewmodel.TaskViewModel
 
 class TasksFragment : Fragment() {
-    private val viewModel: TaskViewModel by viewModels()
-    private lateinit var adapter: TasksAdapter
+	private val viewModel: TaskViewModel by viewModels()
+	private lateinit var adapter: TasksAdapter
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        val binding = FragmentTasksListBinding.inflate(inflater)
+	override fun onCreateView(
+		inflater: LayoutInflater, container: ViewGroup?,
+		savedInstanceState: Bundle?
+	): View {
+		val binding = FragmentTasksListBinding.inflate(inflater)
 
-        binding.lifecycleOwner = this
-        binding.viewModel = viewModel
+		binding.lifecycleOwner = this
+		binding.viewModel = viewModel
 
-        adapter = TasksAdapter()
+		adapter = TasksAdapter(onItemClickListener = { task ->
+			viewModel.onTaskItemClicked(task)
+		})
 
-        viewModel.getAllTasks.observe(viewLifecycleOwner) {
-            adapter.submitList(it)
-        }
 
-        binding.apply {
-            binding.recyclerView.adapter = adapter
-            floatingActionButton.setOnClickListener {
-                findNavController().navigate(R.id.action_tasksFragment_to_addTasksFragment)
-            }
-        }
-        return binding.root
-    }
+		viewModel.getAllTasks.observe(viewLifecycleOwner) {
+			adapter.submitList(it)
+		}
+
+		binding.apply {
+			binding.recyclerView.adapter = adapter
+			floatingActionButton.setOnClickListener {
+				findNavController().navigate(R.id.action_tasksFragment_to_addTasksFragment)
+			}
+		}
+		return binding.root
+	}
 }

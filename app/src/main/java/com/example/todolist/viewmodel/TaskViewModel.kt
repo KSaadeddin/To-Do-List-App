@@ -24,6 +24,14 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
 		}
 	}
 
+	fun onTaskItemClicked(task: Task) {
+		viewModelScope.launch(Dispatchers.IO) {
+			val isDone = task.isDone
+			val updatedTask = task.copy(isDone = !isDone)
+			repository.updateTaskData(updatedTask)
+		}
+	}
+
 	fun delete(taskEntry: Task) {
 		viewModelScope.launch(Dispatchers.IO) {
 			repository.deleteTaskItem(taskEntry)

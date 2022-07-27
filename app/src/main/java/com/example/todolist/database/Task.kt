@@ -12,5 +12,5 @@ data class Task(
 	val title: String,
 	val priority: Int,
 	val timestamp: Long,
-	var isDone: Boolean
+	val isDone: Boolean
 )
