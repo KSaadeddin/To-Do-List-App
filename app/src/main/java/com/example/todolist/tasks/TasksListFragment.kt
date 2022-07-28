@@ -24,9 +24,7 @@ class TasksFragment : Fragment() {
 		binding.lifecycleOwner = this
 		binding.viewModel = viewModel
 
-		adapter = TasksAdapter(onItemClickListener = { task ->
-			viewModel.onTaskItemClicked(task)
-		})
+		adapter = TasksAdapter()
 
 
 		viewModel.getAllTasks.observe(viewLifecycleOwner) {
