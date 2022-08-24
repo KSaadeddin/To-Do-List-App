@@ -1,7 +1,6 @@
 package com.example.todolist.add
 
 import android.os.Bundle
-import android.text.TextUtils
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -32,7 +31,7 @@ class AddTasksFragment : Fragment() {
         binding.apply {
             spinner.adapter = myAdapter
             btnAddTask.setOnClickListener {
-                if (TextUtils.isEmpty(enterTask.text)) {
+                if (enterTask.text.isEmpty()) {
                     Toast.makeText(requireContext(), "Please enter task name!", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
@@ -50,7 +49,7 @@ class AddTasksFragment : Fragment() {
 
                 viewModel.insert(taskEntry)
                 Toast.makeText(requireContext(), "Task added successfully!", Toast.LENGTH_SHORT).show()
-                findNavController().navigate(R.id.action_addTasksFragment_to_tasksFragment)
+                findNavController().popBackStack()
             }
         }
         return binding.root
