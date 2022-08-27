@@ -25,7 +25,7 @@ class TasksFragment : Fragment(), TasksAdapter.IOnChecked {
 		binding.lifecycleOwner = this
 		binding.viewModel = viewModel
 
-		val adapter = TasksAdapter(this)
+		val adapter = TasksAdapter { task -> Unit }
 
 		viewModel.getAllTasks.observe(viewLifecycleOwner) {
 			adapter.submitList(it)
@@ -35,7 +35,6 @@ class TasksFragment : Fragment(), TasksAdapter.IOnChecked {
 
 		binding.apply {
 			binding.recyclerView.adapter = adapter
-			//binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
 			floatingActionButton.setOnClickListener {
 				findNavController().navigate(R.id.action_tasksFragment_to_addTasksFragment)
 			}
