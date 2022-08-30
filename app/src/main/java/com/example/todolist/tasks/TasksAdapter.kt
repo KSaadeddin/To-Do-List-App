@@ -9,7 +9,7 @@ import com.example.todolist.database.Task
 import com.example.todolist.databinding.ListRowBinding
 
 class TasksAdapter(
-    val onChecked: (Task) -> Unit
+    val onChecked: (Task) -> Unit//IOnChecked
 ) : ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback) {
     companion object TaskDiffCallback: DiffUtil.ItemCallback<Task>() {
         override fun areItemsTheSame(oldItem: Task, newItem: Task) = oldItem.id == newItem.id
@@ -17,14 +17,13 @@ class TasksAdapter(
         override fun areContentsTheSame(oldItem: Task, newItem: Task) = oldItem == newItem
     }
 
-    inner class ViewHolder(private val binding: ListRowBinding, onChecked: (Task) -> Unit): RecyclerView.ViewHolder(binding.root) {
+    inner class ViewHolder(private val binding: ListRowBinding): RecyclerView.ViewHolder(binding.root) {
         fun bind(task: Task) {
             binding.apply {
                 binding.task = task
                 checkBox.isChecked = task.isDone
                 checkBox.setOnClickListener {
                     onChecked(task)
-                    //onChecked.getTaskChecked(task)
                 }
                 executePendingBindings()
             }
@@ -32,7 +31,7 @@ class TasksAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        return ViewHolder(ListRowBinding.inflate(LayoutInflater.from(parent.context), parent, false), onChecked)
+        return ViewHolder(ListRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

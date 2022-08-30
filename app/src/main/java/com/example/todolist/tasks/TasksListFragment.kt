@@ -25,7 +25,7 @@ class TasksFragment : Fragment(), TasksAdapter.IOnChecked {
 		binding.lifecycleOwner = this
 		binding.viewModel = viewModel
 
-		val adapter = TasksAdapter { task -> Unit }
+		val adapter = TasksAdapter { task -> getTaskChecked(task) }
 
 		viewModel.getAllTasks.observe(viewLifecycleOwner) {
 			adapter.submitList(it)
