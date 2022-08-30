@@ -12,7 +12,7 @@ import com.example.todolist.database.Task
 import com.example.todolist.databinding.FragmentTasksListBinding
 import com.example.todolist.viewmodel.TaskViewModel
 
-class TasksFragment : Fragment(), TasksAdapter.IOnChecked {
+class TasksFragment : Fragment() {
 	private val viewModel: TaskViewModel by viewModels()
 
 	override fun onCreateView(
@@ -43,7 +43,7 @@ class TasksFragment : Fragment(), TasksAdapter.IOnChecked {
 		return binding.root
 	}
 
-	override fun getTaskChecked(task: Task) {
+	private fun getTaskChecked(task: Task) {
 		viewModel.onTaskItemClicked(task)
 	}
 }

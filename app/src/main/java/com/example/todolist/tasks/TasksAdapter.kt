@@ -9,7 +9,7 @@ import com.example.todolist.database.Task
 import com.example.todolist.databinding.ListRowBinding
 
 class TasksAdapter(
-    val onChecked: (Task) -> Unit//IOnChecked
+    val onChecked: (Task) -> Unit
 ) : ListAdapter<Task, TasksAdapter.ViewHolder>(TaskDiffCallback) {
     companion object TaskDiffCallback: DiffUtil.ItemCallback<Task>() {
         override fun areItemsTheSame(oldItem: Task, newItem: Task) = oldItem.id == newItem.id
@@ -37,9 +37,5 @@ class TasksAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currentItem = getItem(position)
         holder.bind(currentItem)
-    }
-
-    interface IOnChecked {
-        fun getTaskChecked(task: Task)
     }
 }
