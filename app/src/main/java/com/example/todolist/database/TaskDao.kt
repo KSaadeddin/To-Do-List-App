@@ -6,6 +6,7 @@ import androidx.room.*
 @Dao
 interface TaskDao {
     @Insert
+    //TODO: Incorporate onConflictStrategy
     suspend fun insertTask(taskEntry: Task)
 
     @Delete

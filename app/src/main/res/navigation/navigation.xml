@@ -3,14 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/navigation"
-    app:startDestination="@id/tasksFragment2">
+    app:startDestination="@id/tasksFragment">
     <fragment
-        android:id="@+id/tasksFragment2"
+        android:id="@+id/tasksFragment"
         android:name="com.example.todolist.tasks.TasksFragment"
         android:label="fragment_tasks_list"
         tools:layout="@layout/fragment_tasks_list" >
         <action
-            android:id="@+id/action_tasksFragment2_to_addTasksFragment"
+            android:id="@+id/action_tasksFragment_to_addTasksFragment"
             app:destination="@id/addTasksFragment" />
     </fragment>
     <fragment
@@ -19,7 +19,7 @@
         android:label="fragment_add_tasks"
         tools:layout="@layout/fragment_add_tasks" >
         <action
-            android:id="@+id/action_addTasksFragment_to_tasksFragment2"
-            app:destination="@id/tasksFragment2" />
+            android:id="@+id/action_addTasksFragment_to_tasksFragment"
+            app:destination="@id/tasksFragment" />
     </fragment>
 </navigation>
