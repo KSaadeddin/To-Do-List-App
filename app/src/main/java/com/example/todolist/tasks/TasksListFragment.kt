@@ -11,7 +11,9 @@ import com.example.todolist.R
 import com.example.todolist.database.Task
 import com.example.todolist.databinding.FragmentTasksListBinding
 import com.example.todolist.viewmodel.TaskViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class TasksFragment : Fragment() {
 	private val viewModel: TaskViewModel by viewModels()
 
