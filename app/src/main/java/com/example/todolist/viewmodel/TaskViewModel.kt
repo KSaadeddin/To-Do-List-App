@@ -1,21 +1,19 @@
 package com.example.todolist.viewmodel
 
 import android.app.Application
+import androidx.hilt.lifecycle.ViewModelInject
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import com.example.todolist.database.Task
-import com.example.todolist.database.TaskDatabase
 import com.example.todolist.repository.TaskRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class TaskViewModel(application: Application) : AndroidViewModel(application) {
-	//TODO: Inject taskDao via HILT and don't let the view model know about it
-	private val taskDao = TaskDatabase.getDatabase(application).taskDao()
-
-	//TODO: Inject repository as a dependency using HILT
-	private val repository: TaskRepository = TaskRepository(taskDao)
+class TaskViewModel @ViewModelInject constructor(
+	application: Application,
+	private val repository: TaskRepository
+	) : AndroidViewModel(application) {
 	val getAllTasks: LiveData<List<Task>> = repository.getAllTasks()
 
 	fun insert(taskEntry: Task) {
