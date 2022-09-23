@@ -9,12 +9,16 @@ import com.example.todolist.database.Task
 import com.example.todolist.repository.TaskRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
 
 class TaskViewModel @ViewModelInject constructor(
 	application: Application,
 	private val repository: TaskRepository
 	) : AndroidViewModel(application) {
 	val getAllTasks: LiveData<List<Task>> = repository.getAllTasks()
+	private val taskEventChannel = Channel<TasksEvent>()
+	val taskEvent = taskEventChannel.receiveAsFlow()
 
 	fun insert(taskEntry: Task) {
 		viewModelScope.launch(Dispatchers.IO) {
@@ -46,5 +50,18 @@ class TaskViewModel @ViewModelInject constructor(
 		viewModelScope.launch(Dispatchers.IO) {
 			repository.deleteAll()
 		}
+	}
+
+    fun onTaskSwiped(task: Task) = viewModelScope.launch {
+		repository.deleteTaskItem(task)
+		taskEventChannel.send(TasksEvent.ShowUndoDeleteTaskMessage(task))
+	}
+
+	fun onUndoDeleteClick(task: Task) = viewModelScope.launch {
+		repository.insertTask(task)
+	}
+
+	sealed class TasksEvent {
+		data class ShowUndoDeleteTaskMessage(val task: Task) : TasksEvent()
 	}
 }
