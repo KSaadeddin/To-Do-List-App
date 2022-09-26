@@ -1,10 +1,10 @@
 package com.example.todolist.tasks
 
 import android.os.Bundle
+import android.view.*
+import androidx.core.view.MenuHost
+import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -37,6 +37,21 @@ class TasksFragment : Fragment() {
 			adapter.submitList(it)
 		}
 
+		(requireActivity() as MenuHost).addMenuProvider(object: MenuProvider {
+			override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+				menuInflater.inflate(R.menu.options_menu, menu)
+			}
+
+			override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+				when(menuItem.itemId) {
+					R.id.delete_icon -> {
+							viewModel.onDeleteAllTasksConfirmed()
+						}
+					}
+				return false
+			}
+		}, viewLifecycleOwner)
+
 		viewLifecycleOwner.lifecycleScope.launchWhenStarted {
 			viewModel.taskEvent.collect { event ->
 				when (event) {
@@ -45,6 +60,10 @@ class TasksFragment : Fragment() {
 							.setAction("UNDO") {
 								viewModel.onUndoDeleteClick(event.task)
 							}.show()
+					}
+					TaskViewModel.TasksEvent.NavigateToDeleteAllTasksScreen -> {
+						findNavController()
+							.navigate(TasksFragmentDirections.actionGlobalDeleteAllTasksFragment())
 					}
 				}
 			}

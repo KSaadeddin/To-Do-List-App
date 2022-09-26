@@ -20,4 +20,7 @@ interface TaskDao {
 
     @Query("SELECT * FROM task_table ORDER BY timeStamp DESC")
     fun getAllTasks(): LiveData<List<Task>>
+
+    @Query("SELECT count(title) FROM task_table")
+    fun getTasksCount(): Int
 }

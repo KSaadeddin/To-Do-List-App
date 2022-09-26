@@ -7,6 +7,7 @@
     <string name="priority">Priority</string>
     <string name="timestamp">timestamp</string>
     <string name="task_done">Task Done</string>
+    <string name="delete_all_tasks">Delete all tasks</string>
     <string-array name="priorities">
         <item>High</item>
         <item>Medium</item>

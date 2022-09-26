@@ -22,4 +22,8 @@
             android:id="@+id/action_addTasksFragment_to_tasksFragment"
             app:destination="@id/tasksFragment" />
     </fragment>
+    <dialog
+        android:id="@+id/deleteAllTasksFragment"
+        android:name="com.example.todolist.dalogs.DeleteAllTasksFragment"
+        android:label="DeleteAllTasksFragment" /><action android:id="@+id/action_global_deleteAllTasksFragment" app:destination="@id/deleteAllTasksFragment"/>
 </navigation>

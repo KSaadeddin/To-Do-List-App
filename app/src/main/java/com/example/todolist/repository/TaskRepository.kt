@@ -15,4 +15,6 @@ class TaskRepository @Inject constructor(private val taskDao: TaskDao) {
 	suspend fun deleteAll() = taskDao.deleteAllTasks()
 
 	fun getAllTasks(): LiveData<List<Task>> = taskDao.getAllTasks()
+
+	fun getTasksCount() : Int = taskDao.getTasksCount()
 }

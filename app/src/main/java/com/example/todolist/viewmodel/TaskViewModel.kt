@@ -20,36 +20,26 @@ class TaskViewModel @ViewModelInject constructor(
 	private val taskEventChannel = Channel<TasksEvent>()
 	val taskEvent = taskEventChannel.receiveAsFlow()
 
-	fun insert(taskEntry: Task) {
-		viewModelScope.launch(Dispatchers.IO) {
+	fun insert(taskEntry: Task) = viewModelScope.launch(Dispatchers.IO) {
 			repository.insertTask(taskEntry)
 		}
-	}
 
-	fun onTaskItemClicked(task: Task) {
-		viewModelScope.launch(Dispatchers.IO) {
+	fun onTaskItemClicked(task: Task) = viewModelScope.launch(Dispatchers.IO) {
 			val isDone = task.isDone
 			val updatedTask = task.copy(isDone = !isDone)
 			repository.updateTaskData(updatedTask)
 		}
-	}
 
-	fun delete(taskEntry: Task) {
-		viewModelScope.launch(Dispatchers.IO) {
+	fun delete(taskEntry: Task) = viewModelScope.launch(Dispatchers.IO) {
 			repository.deleteTaskItem(taskEntry)
 		}
-	}
 
-	fun update(taskEntry: Task) {
-		viewModelScope.launch(Dispatchers.IO) {
+	fun update(taskEntry: Task) = viewModelScope.launch(Dispatchers.IO) {
 			repository.updateTaskData(taskEntry)
 		}
-	}
 
-	fun deleteAll() {
-		viewModelScope.launch(Dispatchers.IO) {
-			repository.deleteAll()
-		}
+	fun onDeleteAllTasksConfirmed() = viewModelScope.launch {
+		taskEventChannel.send(TasksEvent.NavigateToDeleteAllTasksScreen)
 	}
 
     fun onTaskSwiped(task: Task) = viewModelScope.launch {
@@ -63,5 +53,6 @@ class TaskViewModel @ViewModelInject constructor(
 
 	sealed class TasksEvent {
 		data class ShowUndoDeleteTaskMessage(val task: Task) : TasksEvent()
+		object NavigateToDeleteAllTasksScreen : TasksEvent()
 	}
 }
